@@ -30,7 +30,9 @@
 
   const iframe = document.createElement('iframe');
   iframe.id = 'content-iframe';
-  iframe.src = 'shadow-in-iframe-content.html' + window.location.search;
+  const params = new URLSearchParams(window.location.search);
+  const modeOpen = params.get('modeOpen');
+  iframe.src = 'shadow-in-iframe-content.html' + (modeOpen === null ? '' : '?modeOpen=' + encodeURIComponent(modeOpen));
   document.getElementById('iframe-container').appendChild(iframe);
 </script>
 </body>
